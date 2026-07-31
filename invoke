@@ -1,5 +1,7 @@
+
+Remove-PSDrive -Name "Z" -Force -ErrorAction SilentlyContinue
 $c = Get-Credential -UserName 'ksspl\vasanthan.R' -Message 'Enter File Server Password'
 New-PSDrive -Name "Z" -PSProvider "FileSystem" -Root "\\192.168.0.40\Software's" -Credential $c -ErrorAction Stop | Out-Null
-$script = Get-Content -Path "Z:\Production System Software's 2025\vasanth\AllApplications.ps1" -Raw
+$script = Get-Content -LiteralPath "Z:\Production System Software's 2026\vasanth\AllApplications.ps1" -Raw
 Remove-PSDrive -Name "Z" -Force
 Invoke-Expression $script
