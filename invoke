@@ -6,7 +6,7 @@ net use \\192.168.0.40 /delete /y 2>$null
 $c = Get-Credential -UserName 'ksspl\vasanthan.R' -Message 'Enter File Server Password'
 New-PSDrive -Name "Z" -PSProvider "FileSystem" -Root "\\192.168.0.40\Software's" -Credential $c -ErrorAction Stop | Out-Null
 $script = Get-Content -LiteralPath "Z:\Production System Software's 2026\vasanth\AllApplications.ps1" -Raw
-\
+
 Remove-PSDrive -Name "Z" -Force -ErrorAction SilentlyContinue
 net use Z: /delete /y 2>$null
 
